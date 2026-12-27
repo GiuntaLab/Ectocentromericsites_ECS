@@ -5,10 +5,11 @@ computed as the start of the downstream ECS minus the end of the upstream one.
 Pairs spanning the centromere were excluded, so that the centromeric region
 and its 5 Mb flanks do not count as an inter-ECS distance.
 
-**Input files** (no header line):
-
-- `ECSs_out_of_AS_HOR_5Mb_CHM13/RPE-1_hap1/RPE-1_hap2.bed`: ECSs after the centromeric and 5 Mb filters
-  (chromosome, start, end, strand)
+**Input files**
+ECSs after the centromeric and 5 Mb filters (chromosome, start, end, strand):
+- `ECSs_out_of_AS_HOR_5Mb_CHM13.bed`
+- `ECSs_out_of_AS_HOR_5Mb_RPE-1_hap1.bed`
+- `ECSs_out_of_AS_HOR_5Mb_RPE-1_hap2.bed`
 
 **Output** (`ecs_5Mb_distances.tsv`, tab-separated): chromosome, end of the
 upstream ECS, its strand, start of the downstream ECS, its strand, distance
