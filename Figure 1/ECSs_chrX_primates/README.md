@@ -1,4 +1,4 @@
-# ECS conservation across non-human primates (chromosome X)
+# ECS conservation across T2T primate assemblies (chromosome X)
 
 # What this does
 Analyzes the presence of the 25 non-centromeric ECSs of CHM13v2.0 on chrX are found in five non-human primate T2T assemblies: chimpanzee, bonobo, gorilla, and Sumatran orangutan.
