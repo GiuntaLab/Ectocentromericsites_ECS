@@ -4,18 +4,18 @@
 `ECS_T2T_frequencies.R` measures how often each of the 1,359 CHM13 ectocentromeric sequences (ECS) is found in 10 human T2T haplotypes (HG002, YAO, RPE-1, H9, I002).
 
 ### Steps
-0. **Configuration.** Set the input folder (`BASE_PATH`), the output folder (`OUT_DIR`) and the 10 haplotypes, each with the sex chromosome it carries (X or Y). The script stops if an input file is missing.
+0. **Configuration.** Set the input folder (`BASE_PATH`), the output folder (`OUT_DIR`) and the 10 haplotypes, each with the sex chromosome it carries (X or Y). 
 1. **AS-HOR annotation.** Load the alpha-satellite HOR regions of CHM13, used to leave out the centromeric core.
 2. **CHM13 ECS.** Load the 1,359 CHM13 ECS: the reference set. All frequencies refer to these sites.
-3. **Haplotype ECS and filter.** For each haplotype, load its ECS (already in CHM13 coordinates) and remove those overlapping AS-HOR. A summary table printed on screen gives the counts before and after the filter, plus the number of 1-bp intervals as a quality check.
+3. **Haplotype ECS and filter.** For each haplotype, load its ECS and remove those overlapping AS-HOR. A summary table printed on screen gives the counts before and after the filter, plus the number of 1-bp intervals as a quality check.
 4. **Presence matrix.** A CHM13 ECS is *present* (1) in a haplotype if it overlaps an ECS of that haplotype (strand ignored), otherwise *absent* (0). chrX is evaluated only in the 7 haplotypes with X and chrY only in the 3 with Y; elsewhere the value is `NA`.
 5. **Frequencies.** For each ECS: `n_present`, `n_evaluable` (10 for autosomes, 7 for chrX, 3 for chrY) and `pct_conserved = n_present / n_evaluable × 100`.
 6. **Save** the two output tables.
 
 ### Categories (used in downstream figures and tables)
-- **High**: conserved in ≥ 75% of evaluable haplotypes
-- **Polymorphic**: 1–74%
-- **Rare**: ≤ 1% (with 10 haplotypes: absent from all)
+- **High**: conserved in > 75% of evaluable haplotypes
+- **Polymorphic**: 1–75%
+- **Rare**: < 1% 
 
 ### Input files
 | File | Content |
