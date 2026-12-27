@@ -76,7 +76,3 @@ while `ECS_ID` follows the natural chromosome order. When merging this table
 with other files, use `ECS_ID` or `chrom`/`start`/`end`, never the row position.
 patterns define the centeny map of the human genome. Science. 2025;389(6755).
 doi:10.1126/science.ads3484
-
-## Software versions
-
-[TO COMPLETE: R version and `data.table` version (output of `sessionInfo()`)]
