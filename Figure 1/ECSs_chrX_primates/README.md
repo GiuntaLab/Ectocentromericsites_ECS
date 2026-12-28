@@ -9,7 +9,6 @@
 | Chimpanzee (*Pan troglodytes*) | GCF_028858775.2 | NC_072421.2 | `PanTro` | asm10 |
 | Bonobo (*Pan paniscus*) | GCF_029289425.2 | NC_073272.2 | `PanPan` | asm10 |
 | Gorilla (*Gorilla gorilla*) | GCF_029281585.2 | NC_073247.2 | `GorGor` | asm10 |
-| Siamang (*Symphalangus syndactylus*) | GCF_028878055.3 | NC_072447.2 | `SymSyn` | asm20 |
 | Sumatran orangutan (*Pongo abelii*) | GCF_028885655.2 | NC_072008.2 | `PonAbe` | asm10 |
 
 ### Step 1 — `pipeline_bash_ECS_primates.sh`
