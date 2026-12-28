@@ -9,7 +9,7 @@
 2. **CHM13 ECS.** Load the 1,359 CHM13 ECS: the reference set. All frequencies refer to these sites.
 3. **Haplotype ECS and filter.** For each haplotype, load its ECS (already in CHM13 coordinates) and remove those overlapping AS-HOR. A summary table printed on screen gives the counts before and after the filter, plus the number of 1-bp intervals as a quality check.
 4. **Presence matrix.** A CHM13 ECS is *present* (1) in a haplotype if it overlaps an ECS of that haplotype (strand ignored), otherwise *absent* (0). chrX is evaluated only in the 7 haplotypes with X and chrY only in the 3 with Y; elsewhere the value is `NA`.
-5. **Frequencies.** For each ECS: `n_present`, `n_evaluable` (10 for autosomes, 7 for chrX, 3 for chrY) and `pct_conserved = n_present / n_evaluable × 100`.
+5. **Frequencies.** For each ECS: `n_present`, `n_evaluable` and `pct_conserved = n_present / n_evaluable × 100`.
 6. **Save** the two output tables.
 
 ### Categories (used in downstream figures and tables)
@@ -17,7 +17,7 @@
 - **Polymorphic**: 1–75%
 - **Rare**: < 1% (with 10 haplotypes: absent from all)
 
-### Preparing the haplotype files (before the R script)
+### Preparing the haplotype files
 The `ECS_<haplotype>_onCHM13.bed` files are made with minimap2 and `paftools.js` (same commands for all 10 haplotypes; shown here for HG002 maternal).
 
 1. **Find the ECS in the haplotype.** CENP-B boxes (motif `NTTCGNNNNANNCGGGN`, 17 bp) are identified genome-wide in the haplotype assembly with `fuzznuc` (EMBOSS v6.6.0.0), as implemented in the GCP pipeline (Corda and Giunta, 2025; doi:10.1126/science.ads3484). Output: `<assembly>.fasta_NTTCGNNNNANNCGGGN.bed`.
@@ -29,15 +29,14 @@ The `ECS_<haplotype>_onCHM13.bed` files are made with minimap2 and `paftools.js`
    ```bash
    paftools.js liftover -q 30 -l 10000 HG002_maternal_aln.paf hg002v1.0_maternal.fasta_NTTCGNNNNANNCGGGN.bed > ECS_HG002_maternal_onCHM13.bed
    ```
-   For YAO the contig names in the ECS file were first renamed to match the assembly, e.g. `sed -E 's/^chr([0-9XY]+)_pat_yao/chr\1_PATERNAL/' YAO_PAT_.final.name.bed > YAO_PAT_renamed.bed`.
 
 Then run the R script below.
 
 ### Input files
 | File | Content |
 |---|---|
-| `AS_HOR-C_NoGap_CHM13_merged_v2.bed` | AS-HOR regions of CHM13 (BED3) |
-| `ECSs_out_of_AS_HOR-C_CHM13_1359.bed` | The 1,359 CHM13 ECS: chr, start, end, strand |
+| `AS_HOR-C_NoGap_CHM13_merged.bed` | AS-HOR regions of CHM13 (BED3) |
+| `ECSs_out_of_AS_HOR-C_CHM13.bed` | The 1,359 CHM13 ECS: chr, start, end, strand |
 | `ECS_<haplotype>_onCHM13.bed` (×10) | ECS of each haplotype lifted over to CHM13: chr, start, end, name, score, strand |
 
 ### Output files
