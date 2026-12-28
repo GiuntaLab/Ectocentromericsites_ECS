@@ -1,4 +1,4 @@
-# Classification of ectocentromeric sites (ECSs) by CENP-B occupancy
+# Classification of ectocentromeric sites by CENP-B occupancy
 
 ECSs in RPE-1 (haplotypes 1 and 2) were classified according to the presence
 or absence of CENP-B protein at or near the CENP-B box.
@@ -62,7 +62,7 @@ The three ECS categories are mutually exclusive. A protein-only peak can also
 be the neighbouring peak of a box-near-protein ECS.
 
 ```bash
-# +/- 5 Mb to AS-HOR coordinates
+# 5 Mb to AS-HOR coordinates
 awk 'BEGIN{OFS="\t"} {
     start = ($2 - 5000000 < 0) ? 0 : $2 - 5000000
     end = $3 + 5000000
