@@ -1,7 +1,7 @@
 # ECS conservation across non-human primates (chromosome X)
 
 ### What this does
-`pipeline_R_ECS_primates.R` whether the 25 extra-centromeric ECS of CHM13v2.0 on chrX are found in five non-human primate T2T assemblies. The scripts below were run in this order.
+`ECS_ChrX_Primates.R` whether the 25 extra-centromeric ECS of CHM13v2.0 on chrX are found in five non-human primate T2T assemblies. The scripts below were run in this order.
 
 ### Assemblies and chrX accessions
 | Species | Assembly (NCBI) | chrX accession | File prefix | minimap2 preset |
@@ -42,9 +42,9 @@ paftools.js liftover -q 30 -l 10000 PanTro_chrX_vs_CHM13_renamed.paf ECS_CHM13_c
 
 **1.6 ECS not lifted** (optional check, lists the ECS missing in each species): `comm -23` between the 25 CHM13 ECS and the lifted file of each species.
 
-Output: `ECS_chrX_<species>_lifted.bed`, one per species (ECS found: 23 chimpanzee, 24 bonobo, 18 gorilla, 21 siamang, 21 Sumatran orangutan, out of 25).
+Output: `ECS_chrX_<species>_lifted.bed`, one per species.
 
-### Step 2 — `pipeline_R_ECS_primates.R`
+### Step 2 — `ECS_ChrX_Primates.R`
 - builds the presence/absence matrix (25 ECS × 5 species): an ECS is counted as present if it appears in the lifted file of that species;
 - computes the number of species that carry each ECS (0–5) and the % per species;
 - produces the summary tables and the barplot.
