@@ -1,18 +1,7 @@
 # ECS conservation across non-human primates (chromosome X)
 
-**English** | [Italiano](README_IT.md)
-
 ### What this does
-Tests whether the 25 extra-centromeric ECS of CHM13v2.0 on chrX are found in five non-human primate T2T assemblies. The scripts below were run in this order.
-
-### Repository structure
-```
-.
-├── README.md
-├── README_IT.md
-├── pipeline_bash_ECS_primates.sh   chrX extraction, alignment and liftover (run step by step in a terminal)
-└── pipeline_R_ECS_primates.R       presence/absence matrix, tables and figures
-```
+`pipeline_R_ECS_primates.R` whether the 25 extra-centromeric ECS of CHM13v2.0 on chrX are found in five non-human primate T2T assemblies. The scripts below were run in this order.
 
 ### Assemblies and chrX accessions
 | Species | Assembly (NCBI) | chrX accession | File prefix | minimap2 preset |
