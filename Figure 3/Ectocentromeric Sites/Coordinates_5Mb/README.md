@@ -1,4 +1,4 @@
-# Classification of ectocentromeric sites (ECSs) by CENP-B occupancy
+# Classification of ectocentromeric sites by CENP-B occupancy
 
 ECSs in RPE-1 (haplotypes 1 and 2) were classified according to the presence
 or absence of CENP-B protein at or near the CENP-B box.
