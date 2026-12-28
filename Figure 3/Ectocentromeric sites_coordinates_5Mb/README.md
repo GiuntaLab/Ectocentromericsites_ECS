@@ -1,4 +1,4 @@
-# Classification of ectocentromeric sites (ECSs) by CENP-B occupancy
+# Classification of ectocentromeric sites by CENP-B occupancy
 
 ECSs in RPE-1 (haplotypes 1 and 2) were classified according to the presence
 or absence of CENP-B protein at or near the CENP-B box.
@@ -55,16 +55,15 @@ haplotype). The AS-HOR coordinates extended by 5 Mb on each side are in
 
 | Category         | Definition |
 |------------------|------------|
-| box-protein      | ECS overlapping a CENP-B peak (at least 1 bp) |
+| box-protein      | ECS overlapping a CENP-B peak |
 | box-near-protein | ECS not overlapping a peak, with the nearest peak within 200 kb |
 | box-only         | ECS with no peak overlapping it or within 200 kb |
 | protein-only     | CENP-B peak with no underlying ECS |
 
-The three ECS categories are mutually exclusive. A protein-only peak can also
-be the neighbouring peak of a box-near-protein ECS.
+The three ECS categories are mutually exclusive. 
 
 ```bash
-# +/- 5 Mb to AS-HOR coordinates
+# 5 Mb to AS-HOR coordinates
 awk 'BEGIN{OFS="\t"} {
     start = ($2 - 5000000 < 0) ? 0 : $2 - 5000000
     end = $3 + 5000000
@@ -72,7 +71,7 @@ awk 'BEGIN{OFS="\t"} {
 }' AS_HOR-C_NoGap_RPE1_hap1.bed > AS_HOR-C_Gap_RPE1_hap1_±5Mb_merged.bed
 
 # remove pericentromeric peaks
-bedtools intersect -v -a RPE1_CENPB_hap1_broad_merged.bed -b AS_HOR-C_Gap_RPE1_hap1_±5Mb_merged.bed > peaks.bed
+bedtools intersect -v -a RPE1_CENPB_hap1_broad_merged.bed -b AS_HOR-C_Gap_RPE1_hap1_5Mb_merged.bed > peaks.bed
 
 # box-protein
 bedtools intersect -u -a ECSs_out_of_AS_HOR_5Mb_RPE1_hap1.bed -b peaks.bed > box_protein.bed
