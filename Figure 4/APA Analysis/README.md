@@ -1,6 +1,6 @@
-# Aggregate Peak Analysis (APA) of Hi-C contacts between ectocentromeric sites (ECS): box-only vs box-near-protein
+# Aggregate Peak Analysis (APA) of Hi-C contacts between ectocentromeric sites: box-only vs box-near-protein
 
-This repository contains the R script used for the Aggregate Peak Analysis (APA) of Hi-C contacts between pairs of ectocentromeric sites (ECS), stratified by genomic distance, as reported in the manuscript *[title and reference to be completed]*.
+This repository contains the R script used for the Aggregate Peak Analysis (APA) of Hi-C contacts between pairs of ectocentromeric sites, stratified by genomic distance.
 
 ## Overview
 
@@ -33,7 +33,7 @@ For every real pair, 5 random control pairs with the same distance and on the sa
 
 ## Requirements
 
-* R *[version to be completed]*
+* R 
 * R packages: `strawr`, `dplyr`, `tibble`, `ggplot2`, `patchwork`, `scales`
 
 ## Input files
@@ -47,12 +47,6 @@ For every real pair, 5 random control pairs with the same distance and on the sa
 
 The BNP files contain pairs at distances up to about 1 Mb; all pairs are used, and the 100–200 kb bin (key bin) contains only pairs within 200 kb.
 
-## Usage
-
-1. Open `APA_by_ECS_category.R` and edit the paths in **Step 0** (`work_dir`, `bed_dir`, `hic_hap1`, `hic_hap2`, `chrom_map_path`).
-2. Set `make_figures` to `TRUE` to also write the PDF figures, or `FALSE` to write only the CSV tables.
-3. Run the script in R, line by line or with `source("APA_by_ECS_category.R")`.
-
 ## Output files (written to `work_dir`)
 
 | File | Content |
@@ -63,37 +57,3 @@ The BNP files contain pairs at distances up to about 1 Mb; all pairs are used, a
 | `Figure_5_v3_panel_A_apa.pdf` | mean APA matrices of real and random pairs (only if `make_figures <- TRUE`) |
 | `Figure_5_v3_panel_BC_foldchange.pdf` | fold-change by distance bin (only if `make_figures <- TRUE`) |
 | `Figure_5_v3_panel_DE_effectsize.pdf` | Cohen's d by distance bin (only if `make_figures <- TRUE`) |
-
-## Expected results
-
-Running the script on the data used in the manuscript gives:
-
-| Bin (haplotypes pooled) | n real pairs | Fold-change | Wilcoxon p | Cohen's d |
-|---|---|---|---|---|
-| BO 0–100 kb | 209 | 0.040 | 3.14e-27 | −0.81 |
-| BNP 100–200 kb | 29 | 1.88 | 1.48e-04 | +0.99 |
-
-| Haplotype | Bin | n real pairs | Fold-change | Wilcoxon p | Cohen's d |
-|---|---|---|---|---|---|
-| Hap1 | BO 0–100 kb | 103 | 0.040 | 2.16e-14 | −0.81 |
-| Hap2 | BO 0–100 kb | 106 | 0.057 | 2.21e-14 | −0.80 |
-| Hap1 | BNP 100–200 kb | 15 | 2.05 | 7.70e-03 | +0.87 |
-| Hap2 | BNP 100–200 kb | 14 | 1.65 | 4.16e-03 | +1.12 |
-
-## Notes
-
-* Consecutive BO pairs share sites, and each real pair has 5 control pairs, so observations are not fully independent; p-values should be interpreted together with the effect sizes. The BNP key bin is based on a small number of pairs (29 in total, 15 and 14 per haplotype).
-* The fold-change is a ratio of medians of low raw counts and can be unstable when the median is close to zero; Cohen's d is reported alongside it.
-* Random control pairs are generated with fixed seeds, so results are reproducible with the same input files.
-
-## Citation
-
-*[to be completed]*
-
-## License
-
-*[to be completed]*
-
-## Contact
-
-Giunta Lab *[contact to be completed]*
