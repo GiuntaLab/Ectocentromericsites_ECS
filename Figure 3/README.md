@@ -69,10 +69,10 @@ awk 'BEGIN{OFS="\t"} {
     start = ($2 - 5000000 < 0) ? 0 : $2 - 5000000
     end = $3 + 5000000
     print $1, start, end
-}' AS_HOR-C_NoGap_RPE1_hap1.bed > AS_HOR-C_Gap_RPE1_hap1_±5Mb_merged.bed
+}' AS_HOR-C_NoGap_RPE1_hap1.bed > AS_HOR-C_Gap_RPE1_hap1_5Mb_merged.bed
 
 # remove pericentromeric peaks
-bedtools intersect -v -a RPE1_CENPB_hap1_broad_merged.bed -b AS_HOR-C_Gap_RPE1_hap1_±5Mb_merged.bed > peaks.bed
+bedtools intersect -v -a RPE1_CENPB_hap1_broad_merged.bed -b AS_HOR-C_Gap_RPE1_hap1_5Mb_merged.bed > peaks.bed
 
 # box-protein
 bedtools intersect -u -a ECSs_out_of_AS_HOR_5Mb_RPE1_hap1.bed -b peaks.bed > box_protein.bed
