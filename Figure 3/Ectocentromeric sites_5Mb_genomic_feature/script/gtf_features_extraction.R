@@ -12,9 +12,9 @@ library(data.table)
 # =============================================================================
 # Step 1. Paths and parameters 
 # =============================================================================
-data_dir <- "H:/My Drive/Article_ECSs/Data/Box_Counts/Chromosome lenght"   # chromosome length files (input)
-gtf_path <- "E:/5_BackUP_PC_Sapienza/Giunta_Lab_Projects/FASTA/filtered_RPE1v1.1_lifted_genes_hg38.gff.gtf"
-out_dir  <- "C:/Users/Pask/Documents"                    # output folder
+data_dir <- "path/to"                         # chromosome length files (input)
+gtf_path <- "path/to"
+out_dir  <- "path/to"                                           # output folder
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 PROMOTER_UPSTREAM   <- 1000L  # bp upstream of the TSS
