@@ -1,0 +1,9 @@
+haplotype,category,n,median_obs_kb,median_null_kb,p_empirical,O/E
+Hap1,box-only,802,159.6,199.5,0.000999001,0.80
+Hap1,box-near-protein,39,94.2,192.1,0.000999001,0.49
+Hap1,box-protein,14,241.8,202.3,0.74025974,1.20
+Hap1,protein-only,176,128,199.8,0.000999001,0.67
+Hap2,box-only,780,164.2,197.6,0.000999001,0.83
+Hap2,box-near-protein,38,100.8,193.4,0.001998002,0.52
+Hap2,box-protein,18,256.2,213.5,0.736263736,1.20
+Hap2,protein-only,174,140.2,195.4,0.000999001,0.73

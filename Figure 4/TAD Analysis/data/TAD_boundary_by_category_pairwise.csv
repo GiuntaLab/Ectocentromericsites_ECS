@@ -1,0 +1,13 @@
+"haplotype","comparison","p_value","p_adj_BH"
+"Hap1","box-only vs box-near-protein",0.00204826814761008,0.0122896088856605
+"Hap1","box-only vs box-protein",0.53418897821379,0.53418897821379
+"Hap1","box-only vs protein-only",0.00967668739717087,0.0290300621915126
+"Hap1","box-near-protein vs box-protein",0.0146840370638403,0.0293680741276806
+"Hap1","box-near-protein vs protein-only",0.110802561153943,0.166203841730914
+"Hap1","box-protein vs protein-only",0.176773139909132,0.212127767890958
+"Hap2","box-only vs box-near-protein",0.00917960161173537,0.0275388048352061
+"Hap2","box-only vs box-protein",0.109480633789253,0.131376760547104
+"Hap2","box-only vs protein-only",0.0361225276428199,0.0541837914642299
+"Hap2","box-near-protein vs box-protein",0.00173241961184533,0.010394517671072
+"Hap2","box-near-protein vs protein-only",0.140849069113562,0.140849069113562
+"Hap2","box-protein vs protein-only",0.0201486540598456,0.0402973081196913
