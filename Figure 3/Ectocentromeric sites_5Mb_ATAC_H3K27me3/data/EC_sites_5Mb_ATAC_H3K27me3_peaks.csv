@@ -1,0 +1,17 @@
+haplotype,category,mark,n_sites,pct_overlap,n_with_upstream_peak,median_dist_upstream_kb,n_with_downstream_peak,median_dist_downstream_kb
+hap1,box-only,ATAC,802,5.1,761,35.91,761,38.03
+hap2,box-only,ATAC,780,5.4,737,37.77,738,37.69
+hap1,box-near-protein,ATAC,39,5.1,37,8.93,37,8.49
+hap2,box-near-protein,ATAC,38,5.3,36,7.06,36,8.83
+hap1,box-protein,ATAC,14,0,14,118.97,14,39.23
+hap2,box-protein,ATAC,18,0,18,186.62,18,38.51
+hap1,protein-only,ATAC,176,73.3,47,16.72,47,13.7
+hap2,protein-only,ATAC,174,71.8,49,54.64,49,45.55
+hap1,box-only,H3K27me3,802,4.9,763,61.85,763,55.28
+hap2,box-only,H3K27me3,780,4.9,742,51.05,741,50.39
+hap1,box-near-protein,H3K27me3,39,2.6,38,63.8,38,27.27
+hap2,box-near-protein,H3K27me3,38,5.3,36,37.34,36,14.12
+hap1,box-protein,H3K27me3,14,0,14,182.6,14,10.91
+hap2,box-protein,H3K27me3,18,5.6,17,64.68,17,8.28
+hap1,protein-only,H3K27me3,176,0.6,175,97.89,175,97.38
+hap2,protein-only,H3K27me3,174,0.6,173,112.32,173,82.35
