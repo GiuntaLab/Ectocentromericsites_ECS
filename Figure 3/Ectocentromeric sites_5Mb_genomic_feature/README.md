@@ -1,6 +1,6 @@
-# Genomic feature annotation of CENP-B sites
+# Genomic feature annotation of Ectocentromeric sites
 
-Each site of the four categories (box-only, box-near-protein, box-protein,
+Each site of the four classes (box-only, box-near-protein, box-protein,
 protein-only) in RPE-1 hap1 and hap2 is assigned to one genomic feature, with
 the priority TSS > Promoter > Exon > Intron > Intergenic. A site overlapping a
 feature by 1 bp or more is assigned to the first matching one; sites matching
@@ -28,7 +28,7 @@ The output is one BED file per region, with both haplotypes:
 `RPE1_exon.bed`, `RPE1_intron.bed`, `RPE1_intergenic.bed` and
 `RPE1_transcript.bed`.
 
-## Step 2. Classify the sites (bash)
+## Step 2. Classify the sites
 
 Requirements: bedtools, awk. Use the `RPE1_tss.bed`, `RPE1_promoter.bed`,
 `RPE1_exon.bed` and `RPE1_intron.bed` files from step 1.
