@@ -1,4 +1,4 @@
-# Overlap and distance of CENP-B sites to ATAC-seq and H3K27me3 peaks
+# Overlap and distance of Ectocentromeric sites to ATAC-seq and H3K27me3 peaks
 
 For each site category, haplotype and mark, we computed the percentage of sites
 overlapping a peak and, for the non-overlapping sites, the median distance to
@@ -18,7 +18,7 @@ ATAC-seq; change the two input file names for the other combinations.
 
 ## 1. Prepare the sites (BED6, strand in column 6)
 
-box-only and box-protein (the strand column is detected automatically):
+box-only and box-protein:
 
 ```bash
 awk 'BEGIN{FS=OFS="\t"}{sub(/\r$/,""); for(i=4;i<=NF;i++) if($i=="+"||$i=="-"){print $1,$2,$3,".",0,$i; break}}' box-only_5Mb_hap1.bed | LC_ALL=C sort -k1,1 -k2,2n > sites.sorted.bed
