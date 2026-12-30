@@ -1,8 +1,9 @@
-# Insulation score (IS-O/E) at ectocentromeric sites.
+# Insulation score (IS-O/E) at Ectocentromeric sites.
 
 ## What the script does
 `Sites_IS_OE.R` analyzes observed-to-expected insulation scores (IS O/E) across the four ectocentromeric site classes in the haplotype-resolved RPE-1 genome.
 
+## Overview
 For every site the script computes an observed/expected insulation score
 (IS-O/E) from haplotype-resolved Hi-C (25-kb resolution, raw counts), compares
 each category with three sets of scrambled control sites (Wilcoxon rank-sum
@@ -18,8 +19,6 @@ indicate stronger insulation.
 | protein-only | PO | CENP-B peak without motif | peak start |
 
 Sites within 5 Mb of the centromere are excluded (already applied in the input files).
-
-For each site, `Sites_IS_OE.R` computes an IS-O/E from haplotype-resolved Hi-C data, compares each category with scrambled control sites, and compares the categories with each other. More negative values indicate stronger local insulation.
 
 | Step | Description |
 |---|---|
@@ -63,12 +62,12 @@ Three sets of scrambled control sites (Sc1–Sc3) per haplotype, provided as BED
 
 | File | Format | Notes |
 |---|---|---|
-| `hapl_1_inter30.hic`, `hapl_2_inter30.hic` | .hic | Hi-C maps of haplotype 1 and 2 *[data availability to be completed]* |
+| `hapl_1_inter30.hic`, `hapl_2_inter30.hic` | .hic | Hi-C maps of haplotype 1 and 2 |
 | `chrom_map_substituted.txt` | tab-separated, 2 columns | BED chromosome name (e.g. `chr10_hap1`), Hi-C chromosome name (e.g. `CM116096.1`) |
 | `box-only_5Mb_hap{1,2}.bed` | BED, 4 columns | chr, start, end, strand |
 | `box-near-protein_5Mb_200kb_hap{1,2}.bed` | 8 columns | chr1, start1, end1 (CENP-B peak); chr2, start2, end2 (motif); strand; distance. The site position is the motif (chr2/start2) |
 | `box-protein_5Mb_hap{1,2}.bed` | BED, 4 columns | chr, start, end, strand |
-| `protein_only_filtered_5Mb_hap{1,2}.bed` | BED, 3 columns | chr, start, end |
+| `protein_only_5Mb_hap{1,2}.bed` | BED, 3 columns | chr, start, end |
 | `RPE1_Hap{1,2}_Sc{1,2,3}_<pattern>.bed` | BED, 4 columns | scrambled control sites |
 
 ## Output files (written to `work_dir`)
