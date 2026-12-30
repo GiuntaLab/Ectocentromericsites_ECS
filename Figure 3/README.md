@@ -55,7 +55,7 @@ haplotype). The AS-HOR coordinates extended by 5 Mb on each side are in
 
 | Category         | Definition |
 |------------------|------------|
-| box-protein      | ECS overlapping a CENP-B peak (at least 1 bp) |
+| box-protein      | ECS overlapping a CENP-B peak |
 | box-near-protein | ECS not overlapping a peak, with the nearest peak within 200 kb |
 | box-only         | ECS with no peak overlapping it or within 200 kb |
 | protein-only     | CENP-B peak with no underlying ECS |
@@ -64,7 +64,7 @@ The three ECS categories are mutually exclusive. A protein-only peak can also
 be the neighbouring peak of a box-near-protein ECS.
 
 ```bash
-# +/- 5 Mb to AS-HOR coordinates
+# 5 Mb to AS-HOR coordinates
 awk 'BEGIN{OFS="\t"} {
     start = ($2 - 5000000 < 0) ? 0 : $2 - 5000000
     end = $3 + 5000000
