@@ -8,7 +8,7 @@ none are intergenic.
 
 ## Step 1. Extract the genomic regions (R)
 
-`gtf_feature_extraction.R` extracts the regions from the GTF of the genes lifted
+`gtf_features_extraction.R` extracts the regions from the GTF of the genes lifted
 onto RPE1v1.1. Set `data_dir`, `gtf_path` and `out_dir` at the top of the script,
 then run:
 
