@@ -8,7 +8,6 @@
 # =============================================================================
 # STEP 0 - SETUP, LIBRARIES AND USER CONFIGURATION (edit the paths below)
 # =============================================================================
-
 library(strawr)
 library(dplyr)
 library(tibble)
@@ -34,7 +33,6 @@ chrom_map <- read.table(chrom_map_path,
 # =============================================================================
 # STEP 1 - LOAD BED FILES AND BUILD SITE PAIRS
 # =============================================================================
-
 # --- 1.1 BNP: 8 columns (pre-defined pairs) ---
 # chr1/start1/end1 and chr2/start2/end2 are the two anchors of each pair
 # (CENP-B box motif and CENP-B peak); "distance" is the distance between them.
@@ -116,7 +114,6 @@ bo_pairs_h2_v3_filt <- bo_pairs_h2_v3[bo_pairs_h2_v3$distance <= 1000000, ]
 # =============================================================================
 # STEP 2 - RANDOM CONTROL PAIRS AND APA MATRIX EXTRACTION
 # =============================================================================
-
 # --- 2.1 Chromosome sizes (from the .hic header) ---
 get_chr_sizes_v3 <- function(hic_file) {
   tryCatch({
@@ -247,7 +244,6 @@ mat_random_bnp_h2_v3 <- extract_all_matrices(random_bnp_h2_v3, hic_hap2, "BNP ra
 #   distance bin. For each bin: Wilcoxon rank-sum test on the central-pixel
 #   counts, fold-change (median real / median random) and Cohen's d.
 # =============================================================================
-
 distance_bins_v3 <- list(
   "0-100 kb"    = c(0,        100000),
   "100-200 kb"  = c(100000,   200000),
@@ -335,8 +331,6 @@ strat_results_bnp_v3 <- test_strat(
 #   Same test applied to haplotype 1 and haplotype 2 separately, for the two
 #   key bins: BO 0-100 kb and BNP 100-200 kb.
 # =============================================================================
-
-
 test_single_haplotype <- function(real_mats, rand_mats,
                                   d_min, d_max,
                                   alternative = "two.sided") {
@@ -388,9 +382,8 @@ repl_table_v3 <- data.frame(
 )
 
 # =============================================================================
-# STEP 4b - SAVE RESULTS AS CSV TABLES
+# STEP 5 - SAVE RESULTS AS CSV TABLES
 # =============================================================================
-
 write.csv(strat_results_bo_v3,  "APA_BO_by_distance_bin.csv",       row.names = FALSE)
 write.csv(strat_results_bnp_v3, "APA_BNP_by_distance_bin.csv",      row.names = FALSE)
 write.csv(repl_table_v3,        "APA_replication_by_haplotype.csv", row.names = FALSE)
