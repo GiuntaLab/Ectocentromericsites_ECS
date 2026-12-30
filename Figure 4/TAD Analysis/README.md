@@ -1,10 +1,8 @@
-# Proximity of ECS categories to TAD boundaries
+# Proximity of Ectocentromeric sites to TAD boundaries
 
-This analysis tests whether four site categories in RPE-1 (box-only,
-box-near-protein, box-protein and protein-only) lie closer to TAD boundaries
-than expected by chance. Haplotype 1 and haplotype 2 are analyzed separately.
-
-Script: `TAD_boundary_proximity_4_categories.R`
+This analysis uses the script `Sites_TAD_Proximity.R` to assess whether the four ectocentromeric site 
+in RPE-1 (box-only, box-near-protein, box-protein, and protein-only) are located closer to TAD boundaries 
+than expected by chance. The two haplotypes are analyzed separately.
 
 ## Requirements
 
@@ -14,10 +12,10 @@ R with the `dplyr` package.
 
 | File | Content |
 |---|---|
-| `box-only_5Mb_hapN_new.txt` | box-only sites (chromosome, start in columns 1-2) |
+| `box-only_5Mb_hapN.bed` | box-only sites (chromosome, start in columns 1-2) |
 | `box-near-protein_5Mb_200kb_hapN.bed` | box-near-protein pairs (the site used is in columns 4-5) |
-| `box-protein_5Mb_hapN.txt` | box-protein sites (columns 1-2) |
-| `protein_only_filtered_5Mb_hapN.bed` | protein-only peaks (columns 1-2) |
+| `box-protein_5Mb_hapN.bed` | box-protein sites (columns 1-2) |
+| `protein_only_5Mb_hapN.bed` | protein-only peaks (columns 1-2) |
 | `domains.k_001_haplN.bed` | TAD domains (sequence ID, start, end) |
 | `chrom_map_substituted.txt` | chromosome name and sequence ID (one file for both haplotypes) |
 | `Centromere_lenght_RPE1_hapN.bed` | chromosome name, centromere start, centromere end |
@@ -56,12 +54,6 @@ consecutive domains, and `max_pos` is the last boundary of each chromosome.
 6. **Pairwise comparisons:** two-sided Wilcoxon rank-sum tests between
    categories, with Benjamini-Hochberg correction across the six comparisons
    within each haplotype.
-
-## Usage
-
-```bash
-Rscript TAD_boundary_proximity_4_categories.R
-```
 
 ## Output (written to `data_dir`)
 
