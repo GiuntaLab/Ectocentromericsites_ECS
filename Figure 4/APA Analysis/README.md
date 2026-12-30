@@ -41,10 +41,8 @@ For every real pair, 5 random control pairs with the same distance and on the sa
 |---|---|---|
 | `hapl_1_inter30.hic`, `hapl_2_inter30.hic` | .hic | Hi-C maps of haplotype 1 and 2 *[data availability to be completed]* |
 | `chrom_map_substituted.txt` | tab-separated, 2 columns | BED chromosome name (e.g. `chr1_hap1`), Hi-C chromosome name (e.g. `CM116096.1`); no header |
-| `box-only_5Mb_hap1.bed.txt`, `box-only_5Mb_hap2.bed.txt` | BED, 4 columns | chr, start, end, strand. 748 sites in haplotype 1 and 725 in haplotype 2 |
-| `box-near-protein_5Mb_hap1.bed`, `box-near-protein_5Mb_hap2.bed` | 8 columns | chr1, start1, end1, chr2, start2, end2, strand, distance: the two anchors of each pair (CENP-B box motif and CENP-B peak) and their distance. 93 pairs per haplotype |
-
-The BNP files contain pairs at distances up to about 1 Mb; all pairs are used, and the 100–200 kb bin (key bin) contains only pairs within 200 kb.
+| `box-only_5Mb_hap1.bed`, `box-only_5Mb_hap2.bed` | BED, 4 columns | chr, start, end, strand. 748 sites in haplotype 1 and 725 in haplotype 2 |
+| `box-near-protein_5Mb_200kb_hap1.bed`, `box-near-protein_5Mb_200kb_hap2.bed` | 8 columns | chr1, start1, end1, chr2, start2, end2, strand, distance: the two anchors of each pair (CENP-B box motif and CENP-B peak) and their distance|
 
 ## Output files (written to `work_dir`)
 
@@ -53,6 +51,3 @@ The BNP files contain pairs at distances up to about 1 Mb; all pairs are used, a
 | `APA_BO_by_distance_bin.csv` | BO, one row per 100-kb distance bin: `bin`, `n_real`, `n_rand`, `median_real`, `median_rand`, `fold_change`, `wilcoxon_p`, `cohens_d` |
 | `APA_BNP_by_distance_bin.csv` | BNP, same columns |
 | `APA_replication_by_haplotype.csv` | BO 0–100 kb and BNP 100–200 kb in each haplotype: `Category`, `Haplotype`, `n_real`, `fold_change`, `Wilcoxon_p`, `Cohen_d` |
-| `Figure_5_v3_panel_A_apa.pdf` | mean APA matrices of real and random pairs (only if `make_figures <- TRUE`) |
-| `Figure_5_v3_panel_BC_foldchange.pdf` | fold-change by distance bin (only if `make_figures <- TRUE`) |
-| `Figure_5_v3_panel_DE_effectsize.pdf` | Cohen's d by distance bin (only if `make_figures <- TRUE`) |
