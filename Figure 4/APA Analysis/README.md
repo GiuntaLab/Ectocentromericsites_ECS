@@ -21,7 +21,6 @@ For every real pair, 5 random control pairs with the same distance and on the sa
 | 3 | Pools the two haplotypes and, in each 100-kb distance bin (0–1000 kb), compares the central-pixel counts of real vs random pairs: Wilcoxon rank-sum test, fold-change, Cohen's d. |
 | 4 | Repeats the test in each haplotype separately for the two key bins (BO 0–100 kb, BNP 100–200 kb). |
 | 4b | Saves the results as CSV tables. |
-| 5 | Optional (`make_figures <- TRUE`): Figure 5 as three PDFs (APA matrices; fold-change; Cohen's d). |
 
 ### Details
 
