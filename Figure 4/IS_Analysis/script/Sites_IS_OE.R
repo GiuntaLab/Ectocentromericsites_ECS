@@ -6,7 +6,6 @@
 # =============================================================================
 # STEP 0 - USER CONFIGURATION: edit the paths below
 # =============================================================================
-
 work_dir       <- "path/to/output_directory"            # outputs and .rds cache
 
 # Haplotype-resolved Hi-C maps (.hic), one per haplotype
@@ -25,7 +24,6 @@ scr_dir        <- "path/to/Box_Simulation/Input"
 # =============================================================================
 # STEP 1 - Libraries and working directory
 # =============================================================================
-
 library(dplyr)
 library(strawr)
 
@@ -38,11 +36,8 @@ chrom_map <- read.table(chrom_map_path, header = FALSE, sep = "\t",
 # =============================================================================
 # STEP 2 - Expected contact profile (for O/E normalization)
 #   For each chromosome and haplotype: median contact count at each genomic
-#   distance (0-2 Mb, in 25-kb bins). Note: straw returns only non-zero pixels,
-#   so the medians are computed over non-zero contacts. Contacts are read from
-#   the first 100 Mb of each chromosome.
+#   distance (0-2 Mb, in 25-kb bins). 
 # =============================================================================
-
 resolution    <- 25000    # 25 kb
 max_dist_bp   <- 2e6      # 2 Mb (well above the 250 kb half-window used for IS)
 max_dist_bins <- max_dist_bp / resolution   # 80 bins
@@ -111,7 +106,6 @@ cat("Expected profiles: Hap1", length(expected_h1), "chromosomes | Hap2",
 #   IS = log2( cross / sqrt(left * right) ). Returns NA if the chromosome has no
 #   expected profile, there are no contacts in the window, or left/right is 0.
 # =============================================================================
-
 get_insulation_score_OE <- function(chr_hic, pos, hic_file,
                                     expected_profile,
                                     resolution = 25000,
@@ -191,12 +185,9 @@ compute_IS_for_df <- function(df, hic_file, expected_profile,
   df
 }
 
-# =============================================================================
-# STEP 3b - Helpers for the scrambled control sites
+# ----- STEP 3b - Helpers for the scrambled control sites
 #   load_scr()      reads a scrambled-control BED file (chr, start, end, strand)
 #   subsample_scr() random subsample to n_target sites with a fixed seed
-# =============================================================================
-
 load_scr <- function(path) {
   scr <- read.table(path, header = FALSE, sep = "\t",
                     col.names = c("chr_assembly", "start", "end", "strand"),
@@ -222,7 +213,6 @@ subsample_scr <- function(scr, n_target, seed_val = 42) {
 #     protein_only_filtered_5Mb_hap{hap}.bed      chr, start, end
 #   For BNP the site position is the motif (chr2/start2), not the CENP-B peak.
 # =============================================================================
-
 read4 <- function(f) read.table(f, header = FALSE, sep = "\t",
                                 col.names = c("chr_assembly", "start", "end", "strand"),
                                 stringsAsFactors = FALSE)
@@ -273,7 +263,6 @@ if (any(is.na(sites_h1$hic_name)) || any(is.na(sites_h2$hic_name)))
 # =============================================================================
 # STEP 5 - IS-O/E at the sites of each category
 # =============================================================================
-
 sites_h1 <- compute_IS_for_df(sites_h1, hic_hap1, expected_h1, "start", "category sites Hap1")
 sites_h2 <- compute_IS_for_df(sites_h2, hic_hap2, expected_h2, "start", "category sites Hap2")
 
@@ -283,7 +272,6 @@ sites_h2 <- compute_IS_for_df(sites_h2, hic_hap2, expected_h2, "start", "categor
 #   42, 43, 44) to the number of motif-containing ECS (BO + BNP + BP: 855 in
 #   Hap1, 836 in Hap2) so that sample size does not drive the comparison.
 # =============================================================================
-
 if (file.exists("scrambled_with_IS.rds")) {
   scr <- readRDS("scrambled_with_IS.rds")
   scr1_h1_sub <- scr$scr1_h1; scr2_h1_sub <- scr$scr2_h1; scr3_h1_sub <- scr$scr3_h1
@@ -314,7 +302,6 @@ if (file.exists("scrambled_with_IS.rds")) {
 #       test, Benjamini-Hochberg adjustment over the 6 pairs within each haplotype
 #   Only finite IS values are used (n = number of valid sites).
 # =============================================================================
-
 clean <- function(x) x[is.finite(x)]
 v <- function(df, cat) clean(df$IS_OE[df$category == cat])
 
@@ -366,7 +353,6 @@ print(is_pairwise)
 # =============================================================================
 # STEP 8 - Save results
 # =============================================================================
-
 write.csv(is_summary,  "IS_by_category_summary.csv",  row.names = FALSE)
 write.csv(is_pairwise, "IS_by_category_pairwise.csv", row.names = FALSE)
 saveRDS(list(is_bo_h1=is_bo_h1, is_bnp_h1=is_bnp_h1, is_bp_h1=is_bp_h1, is_po_h1=is_po_h1,
