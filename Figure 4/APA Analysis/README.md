@@ -1,6 +1,6 @@
 # Aggregate Peak Analysis (APA) of Hi-C contacts between ectocentromeric sites: box-only vs box-near-protein
 
-This repository contains the R script used for the Aggregate Peak Analysis (APA) of Hi-C contacts between pairs of ectocentromeric sites, stratified by genomic distance.
+This repository contains the R script `Sites_APA` used for the Aggregate Peak Analysis (APA) of Hi-C contacts between pairs of ectocentromeric sites, stratified by genomic distance.
 
 ## Overview
 
