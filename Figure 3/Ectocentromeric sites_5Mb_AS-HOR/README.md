@@ -1,6 +1,6 @@
-# Overlap of CENP-B sites with alpha-satellite HOR arrays
+# Overlap of Ectocentromeric sites with alpha-satellite HOR arrays
 
-Percentage of sites of each category (box-only, box-near-protein, box-protein,
+Percentage of sites of each class (box-only, box-near-protein, box-protein,
 protein-only) overlapping the alpha-satellite higher-order repeat (AS-HOR)
 arrays, computed separately for RPE-1 hap1 and hap2.
 
