@@ -1,21 +1,21 @@
 # =============================================================================
 # Proximity to TAD boundaries x 4 functional categories (box-only, box-near-
-# protein, box-protein, protein-only) - same methodology (arm-matched
-# permutation test) already used for the high-MIS vs low-MIS analysis.
+# protein, box-protein, protein-only) - arm-matched permutation test.
 # =============================================================================
 
 library(dplyr)
 
 # Set these paths before running (relative to the working directory)
-data_dir <- "data/EC_sites_categories"  # site files; results are also saved here
-tad_dir  <- "data/TAD"                  # TAD domains, chromosome map, centromeres
+data_dir <- "path/to"    # site files; results are also saved here
+tad_dir  <- "path/to"    # TAD domains, chromosome map, centromeres
 
 # Applied only to random positions: input sites are already filtered (5 Mb).
 # The null model must sample from the same regions as the observed sites.
 pericentromeric_filter <- 5e6
 
-
-# ---- Build TAD boundaries and chromosome information ----
+# =============================================================================
+# STEP1 - Build TAD boundaries and chromosome information
+# =============================================================================
 # TAD domains (Hi-C sequence ID, start, end) are renamed to chromosome names
 # with the chromosome map; sequences not in the map are dropped. A boundary is
 # the midpoint of the gap between two consecutive domains, and max_pos is the
@@ -55,8 +55,9 @@ boundaries_h2 <- tad_h2$boundaries
 chr_info_h1   <- tad_h1$chr_info
 chr_info_h2   <- tad_h2$chr_info
 
-# ---- Functions (identical to those already validated for the MIS analysis) ----
-
+# =============================================================================
+# STEP 2 - Functions
+# =============================================================================
 # Draws one random position for each site, on the same chromosome and arm,
 # outside the centromere +/- 5 Mb (p arm sampling starts at 1 Mb).
 generate_arm_matched_random <- function(ecs_df, chr_info_df, seed_val = 42) {
@@ -112,7 +113,9 @@ run_permutations <- function(ecs_df, boundaries_df, chr_info_df, n_perm = 1000) 
   perm_medians
 }
 
-# ---- Load the 4 categories ----
+# =============================================================================
+# STEP 3 - Load the 4 categories
+# =============================================================================
 # Each loader returns chromosome, 1-based start, category and haplotype.
 
 # Box-only and box-protein files: chromosome and start in columns 1-2.
@@ -146,8 +149,9 @@ cat_data <- bind_rows(
   load_bed3_gr(file.path(data_dir, "protein_only_5Mb_hap2.bed"),              "protein-only",     "Hap2")
 )
 
-# ---- Assign the chromosome arm using chr_info (same criterion as the MIS pipeline) ----
-
+# =============================================================================
+# STEP 4 - Assign the chromosome arm using chr_info
+# =============================================================================                             
 # "p" before the centromere start, "q" after the centromere end, NA inside it.
 assign_arm <- function(df, chr_info_df) {
   df <- left_join(df, chr_info_df[, c("chr_assembly","cent_start","cent_end")], by = "chr_assembly")
@@ -163,8 +167,9 @@ cat_h2 <- assign_arm(cat_data[cat_data$haplotype == "Hap2", ], chr_info_h2)
 cat("Rows with unassigned arm (expected ~0, given the 5 Mb filter already applied):\n")
 cat("Hap1:", sum(is.na(cat_h1$arm)), "| Hap2:", sum(is.na(cat_h2$arm)), "\n")
 
-# ---- Per-category analysis function (generalised version of analyze_group_v2) ----
-
+# =============================================================================
+# STEP 5 - Per-category analysis function 
+# =============================================================================
 # For one category: observed median distance, permutation test and one-sided
 # empirical p-value (closer to boundaries than random). Needs at least 5 sites.
 analyze_category <- function(ecs_df, cat_val, boundaries_df, chr_info_df, n_perm = 1000) {
@@ -192,7 +197,9 @@ res_h1 <- setNames(lapply(cats, function(c) analyze_category(cat_h1, c, boundari
 cat("\n=== HAP2 ===\n")
 res_h2 <- setNames(lapply(cats, function(c) analyze_category(cat_h2, c, boundaries_h2, chr_info_h2)), cats)
 
-# ---- Summary table ----
+# =============================================================================                          
+# STEP 6 - Summary table 
+# =============================================================================                          
 # One row per haplotype and category: n, observed median, median of the random
 # medians and empirical p-value.
 
@@ -234,7 +241,9 @@ for (h in c("Hap1","Hap2")) {
 }
 pairwise_dt <- do.call(rbind, pairwise_res)
 
-# ---- Save results ----
+# =============================================================================  
+# STEP 7 - Save results
+# =============================================================================  
 # Full results (.rds) and the two summary tables (.csv), written to data_dir.
 
 saveRDS(list(res_h1=res_h1, res_h2=res_h2, summary_dt=summary_dt, pairwise_dt=pairwise_dt),
