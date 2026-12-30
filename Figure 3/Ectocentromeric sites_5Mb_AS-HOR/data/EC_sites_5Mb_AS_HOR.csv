@@ -1,0 +1,9 @@
+haplotype,category,region,n_sites,n_overlap,pct_overlap,n_no_overlap,pct_no_overlap
+hap1,box-only,AS-HOR,802,45,5.4,757,94.6
+hap2,box-only,AS-HOR,780,42,5.6,738,94.4
+hap1,box-near-protein,AS-HOR,39,0,0,39,100
+hap2,box-near-protein,AS-HOR,38,0,0,38,100
+hap1,box-protein,AS-HOR,14,13,92.9,1,7.1
+hap2,box-protein,AS-HOR,18,17,94.4,1,5.6
+hap1,protein-only,AS-HOR,176,5,2.8,171,97.2
+hap2,protein-only,AS-HOR,174,4,2.3,170,97.7
