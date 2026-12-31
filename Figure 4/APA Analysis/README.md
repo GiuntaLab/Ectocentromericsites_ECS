@@ -42,7 +42,9 @@ For every real pair, 5 random control pairs with the same distance and on the sa
 | `hapl_1_inter30.hic`, `hapl_2_inter30.hic` | .hic | Hi-C maps of haplotype 1 and 2 *[data availability to be completed]* |
 | `chrom_map_substituted.txt` | tab-separated, 2 columns | BED chromosome name (e.g. `chr1_hap1`), Hi-C chromosome name (e.g. `CM116096.1`); no header |
 | `box-only_5Mb_hap1.bed`, `box-only_5Mb_hap2.bed` | BED, 4 columns | chr, start, end, strand. 748 sites in haplotype 1 and 725 in haplotype 2 |
-| `box-near-protein_5Mb_200kb_hap1.bed`, `box-near-protein_5Mb_200kb_hap2.bed` | 8 columns | chr1, start1, end1, chr2, start2, end2, strand, distance: the two anchors of each pair (CENP-B box motif and CENP-B peak) and their distance|
+| `box-near-protein_5Mb_hap1.bed`, `box-near-protein_5Mb_hap2.bed` | 8 columns | chr1, start1, end1, chr2, start2, end2, strand, distance: the two anchors of each pair (CENP-B box motif and CENP-B peak) and their distance|
+
+The BNP files contain motif–peak pairs at distances up to about 1 Mb (93 pairs per haplotype); all pairs are used, to obtain a distance-resolved profile. Only the pairs within 200 kb (39 in haplotype 1 and 38 in haplotype 2) correspond to box-near-protein sites as defined in the manuscript, and the 100–200 kb bin (key bin) contains only these pairs. The pairs at 200 kb–1 Mb (54 and 55 per haplotype) involve motifs that are not box-near-protein sites, and the bins above 200 kb should be read as a distance control rather than as BNP.
 
 ## Output files (written to `work_dir`)
 
